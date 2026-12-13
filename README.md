@@ -59,14 +59,13 @@ drawn on a 32-unit grid, and holds at 16 px.
 The wordmark is Schibsted Grotesk 800, tracked −3.5%, always lowercase, and
 converted to outlines so the files need no font.
 
-**Clear space:** at least the height of the box in the mark on every side.
-**Minimum size:** mark 16 px; lockup 18 px tall.
+Leave clear space of at least the height of the box in the mark on every side. The mark's
+minimum size is 16 px, and the lockup's is 18 px tall.
 
-Don't:
-- Recolour the mark outside the palette, or use bitcoin orange.
-- Make the dashes solid. The dashes mean "in transit".
-- Put the lockup on busy imagery, add effects, or set the wordmark in another font.
-- Add a ₿ glyph, an onion, an ostrich or a padlock to the mark.
+Don't recolour the mark outside the palette, or use bitcoin orange. Don't make the dashes solid,
+since they mean "in transit". Keep the lockup off busy imagery, without effects, and never set
+the wordmark in another font. Don't add a ₿ glyph, an onion, an ostrich or a padlock to the
+mark.
 
 ## Colour
 
@@ -100,18 +99,21 @@ only need `font-src 'self'`.
 
 ## Design language
 
-- **Dashes mean "in transit".** Pending progress, loading and the relay arc are
-  dashed. Settled things are solid.
-- **Boxes mean "held".** Containers have 4 px corners and 1.5 px outlines, and no
-  drop shadows.
-- **Yellow is a label, never a fill.** Tag yellow appears only on small stamped
-  labels such as `SEEN` or `ports open: 0`.
-- **One accent.** Route teal. Everything else is graphite, steel and concrete.
-- **Mono for what you copy.** Addresses, IDs, keys and CLI output use Martian Mono.
-- **Plain words at checkout, stamps for operators.** Customers read "Payment seen.
-  Waiting for 1 confirmation."; operators read `DROP 7F3A · SEEN · 0/1`.
-- **A guest on other sites.** The checkout components inherit the merchant's font
-  and use a graphite button, so they never compete with the shop's own accent.
+Dashes mean "in transit". Pending progress, loading and the relay arc are dashed. Settled things
+are solid. Boxes mean "held". Containers have 4 px corners and 1.5 px outlines, and no drop
+shadows.
+
+Yellow is a label, never a fill. Tag yellow appears only on small stamped labels such as `SEEN`
+or `ports open: 0`. Route teal is the one accent. Everything else is graphite, steel and
+concrete.
+
+What you copy is set in mono. Addresses, IDs, keys and CLI output use Martian Mono.
+
+Checkout uses plain words, and operators get stamps. Customers read "Payment seen. Waiting for 1
+confirmation."; operators read `DROP 7F3A · SEEN · 0/1`.
+
+On other sites the checkout is a guest. The checkout components inherit the merchant's font and
+use a graphite button, so they never compete with the shop's own accent.
 
 ## Regenerating
 
@@ -125,7 +127,7 @@ only need `font-src 'self'`.
 All three reproduce the committed files byte for byte.
 
 **If anything here changes,** update the copies in the other deadhop repositories. They hold
-copies rather than a submodule, so each one builds from its own clone:
+copies rather than a submodule, so each one builds from its own clone.
 
 ```mermaid
 flowchart LR
@@ -136,15 +138,18 @@ flowchart LR
     B -- "fonts, icons, mark, social card" --> S["deadhop/site<br/>brand/, public/, docs/public/"]
 ```
 
-- [deadhop/relay](https://github.com/deadhop/relay) and [deadhop/lnaddr](https://github.com/deadhop/lnaddr):
-  `assets/brand/` (the mark, favicon and fonts their status pages compile in).
-- [deadhop/js](https://github.com/deadhop/js): `brand/` (fonts and icons for the dashboard and console).
-- [deadhop/site](https://github.com/deadhop/site): `brand/` (fonts), plus
-  `public/{favicon.svg,og.png,apple-touch-icon.png}` and
-  `docs/public/{favicon.svg,mark.svg,mark-fog.svg}`. Its `scripts/check.mjs` fails the site build if
-  any of them differ from its `brand/` copy.
-- The mark is inlined as SVG in deadhop/js `dashboard/src/components/App.svelte` (header) and
-  deadhop/site `src/pages/index.astro` (header). Nothing checks these, so update them by hand.
+[deadhop/relay](https://github.com/deadhop/relay) and [deadhop/lnaddr](https://github.com/deadhop/lnaddr)
+keep theirs in `assets/brand/` (the mark, favicon and fonts their status pages compile in).
+[deadhop/js](https://github.com/deadhop/js) keeps `brand/` (fonts and icons for the dashboard and
+console).
+
+[deadhop/site](https://github.com/deadhop/site) keeps the fonts in `brand/`, plus
+`public/{favicon.svg,og.png,apple-touch-icon.png}` and
+`docs/public/{favicon.svg,mark.svg,mark-fog.svg}`. Its `scripts/check.mjs` fails the site build if
+any of them differ from its `brand/` copy.
+
+The mark is also inlined as SVG in deadhop/js `dashboard/src/components/App.svelte` (header) and
+deadhop/site `src/pages/index.astro` (header). Nothing checks these, so update them by hand.
 
 The deadhop maintainers check every copy against this repository.
 
@@ -166,5 +171,5 @@ Install one with `--skill <name>`. Every deadhop skill is listed on
 
 ## License
 
-The logo, icons, colours and tools: [MIT](LICENSE). The fonts in `fonts/` are under the SIL Open
+The logo, icons, colours and tools are [MIT](LICENSE). The fonts in `fonts/` are under the SIL Open
 Font License (the `OFL-*.txt` file next to each).
