@@ -12,6 +12,10 @@
 
 </div>
 
+> [!NOTE]
+> deadhop is beta software, and there could be bugs. It has only been tested with small amounts.
+> See the [server's README](https://github.com/deadhop/server#readme) before you take payments with it.
+
 The logo, icons, fonts, colours and design rules of [deadhop](https://deadhop.run), and the
 tools that rebuild them.
 
