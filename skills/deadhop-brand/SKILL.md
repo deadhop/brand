@@ -8,10 +8,10 @@ metadata:
 
 # The deadhop brand
 
-deadhop is "dead drop" plus "hop": payments are left in a drop, every message travels relay to
-relay, and the service has no listening socket. The identity draws both ideas: the **hop** (a
+deadhop is "dead drop" plus "hop". Payments are left in a drop, every message travels relay to
+relay, and the service has no listening socket. The identity draws both ideas, the **hop** (a
 dashed arc) and the **drop** (a box with a slot). The originals of every brand file live in
-[deadhop/brand](https://github.com/deadhop/brand). Its `README.md` is the full reference; read
+[deadhop/brand](https://github.com/deadhop/brand). Its `README.md` is the full reference. Read
 it when a detail here is not enough.
 
 ## 1. Pick the face first
@@ -27,15 +27,15 @@ user if it is not obvious.
 The wording follows the face. A customer reads "Payment seen. Waiting for 1 confirmation."; an
 operator reads `DROP 7F3A · SEEN · 0/1`.
 
-Checkout components are guests on someone else's site: they inherit the merchant's font and use a
+Checkout components are guests on someone else's site. They inherit the merchant's font and use a
 graphite button, so they never compete with the shop's own accent. Do not force deadhop fonts or
 teal onto a merchant's checkout.
 
 ## 2. Colours
 
 Use the custom properties in `tokens.css` rather than retyping hex values. The file defines light
-and dark values as **separate variables**; it has no `prefers-color-scheme` switch. If a page
-needs a dark mode, map the roles yourself, for example:
+and dark values as **separate variables**, with no `prefers-color-scheme` switch. If a page
+needs a dark mode, map the roles yourself, as in this example.
 
 ```css
 :root { --ground: var(--dh-concrete); --ink: var(--dh-graphite); --accent: var(--dh-route); }
@@ -55,7 +55,7 @@ needs a dark mode, map the roles yourself, for example:
 | tag | `--dh-tag` `#e8c547` | `--dh-tag` `#e8c547` | small status labels only |
 
 `--dh-ok`, `--dh-bad` and their `-dark` variants are semantic colours for success and error
-states, not brand colours. Keep them to status messages.
+states. They are outside the brand palette, so keep them to status messages.
 
 Every listed pair passes WCAG AA for body text (the README lists the ratios). If you combine
 colours in a way the README does not list, check the contrast before shipping.
@@ -70,20 +70,23 @@ colours in a way the README does not list, check the contrast before shipping.
 
 The fonts are self-hosted from `fonts/` (variable WOFF2, subset to Latin, SIL Open Font
 License). `tokens.css` declares the `@font-face` rules with paths relative to itself. Never load
-them from a font CDN: self-hosting lets a strict Content-Security-Policy stay at
+them from a font CDN. Self-hosting lets a strict Content-Security-Policy stay at
 `font-src 'self'`. Ship the `OFL-*.txt` licence files with any copy of the fonts.
 
 ## 4. Design language
 
-- **Dashes mean "in transit".** Pending progress, loading and the relay arc are dashed
-  (`--dh-dash: 6px 10px`). Settled things are solid.
-- **Boxes mean "held".** Containers get 4 px corners (`--dh-radius`) and 1.5 px outlines
-  (`--dh-outline`), and no drop shadows.
-- **Yellow is a label, never a fill.** Tag yellow appears only on small stamped labels such as
-  `SEEN` or `ports open: 0`. Never a button, a background or a large area.
-- **One accent.** Route teal. Everything else is graphite, steel and concrete (or their dark
-  counterparts).
-- **Mono for what you copy.** Addresses, IDs, keys and CLI output use Martian Mono.
+Dashes mean "in transit". Pending progress, loading and the relay arc are dashed
+(`--dh-dash: 6px 10px`). Settled things are solid.
+
+Boxes mean "held". Containers get 4 px corners (`--dh-radius`) and 1.5 px outlines
+(`--dh-outline`), and no drop shadows.
+
+Yellow is a label, never a fill. Tag yellow appears only on small stamped labels such as `SEEN`
+or `ports open: 0`. It is never a button, a background or a large area.
+
+Route teal is the one accent. Everything else is graphite, steel and concrete (or their dark
+counterparts). Addresses, IDs, keys, CLI output and anything else a reader copies use Martian
+Mono.
 
 When reviewing a design, check each of these rules in turn and name the one a change breaks.
 
@@ -107,35 +110,34 @@ colour. It holds at 16 px.
 For a README or a page that has both themes, use a `<picture>` with `lockup-dark.svg` (or
 `mark-fog.svg`) as the `prefers-color-scheme: dark` source.
 
-Rules:
-- Clear space of at least the height of the mark's box on every side. Minimum size: mark 16 px,
-  lockup 18 px tall.
-- The wordmark is Schibsted Grotesk 800, tracked −3.5%, always lowercase, and already outlined in
-  the SVGs. Do not retype it in a live font; use the file.
+Leave clear space of at least the height of the mark's box on every side. The mark's minimum
+size is 16 px, and the lockup's is 18 px tall. The wordmark is Schibsted Grotesk 800, tracked
+−3.5%, always lowercase, and already outlined in the SVGs. Do not retype it in a live font. Use
+the file.
 
-Never:
-- recolour the mark outside the palette, or use bitcoin orange;
-- make the dashes solid (they mean "in transit");
-- put the lockup on busy imagery, add effects, or set the wordmark in another font;
-- add a ₿ glyph, an onion, an ostrich or a padlock to the mark.
+Never recolour the mark outside the palette, and never use bitcoin orange. Never make the dashes
+solid, since they mean "in transit". Keep the lockup off busy imagery, add no effects, and never
+set the wordmark in another font. Never add a ₿ glyph, an onion, an ostrich or a padlock to the
+mark.
 
 ## 6. Changing a brand file
 
-The files in this repository are the originals. Other deadhop repositories hold **copies**, not a
-submodule, so each builds from its own clone:
+The files in this repository are the originals. Other deadhop repositories hold **copies**
+instead of a submodule, so each builds from its own clone.
 
-- [deadhop/relay](https://github.com/deadhop/relay) and [deadhop/lnaddr](https://github.com/deadhop/lnaddr):
-  `assets/brand/` (fonts, `icons/favicon.svg`, `logo/mark-currentcolor.svg`), compiled into their
-  status and admin pages.
-- [deadhop/js](https://github.com/deadhop/js): `brand/` (fonts, `icons/favicon.svg`) for the
-  dashboard and console.
-- [deadhop/site](https://github.com/deadhop/site): `brand/` (fonts, icons, mark, social card),
-  plus the served copies in `public/` and `docs/public/`. The site's check fails if a served copy
-  differs from its own `brand/`.
-- The mark is also inlined as SVG in deadhop/js `dashboard/src/components/App.svelte` and
-  deadhop/site `src/pages/index.astro`. Nothing checks those; update them by hand.
+[deadhop/relay](https://github.com/deadhop/relay) and [deadhop/lnaddr](https://github.com/deadhop/lnaddr)
+keep theirs in `assets/brand/` (fonts, `icons/favicon.svg`, `logo/mark-currentcolor.svg`),
+compiled into their status and admin pages. [deadhop/js](https://github.com/deadhop/js) keeps
+`brand/` (fonts, `icons/favicon.svg`) for the dashboard and console.
 
-So a change goes in this order: change the original here and open a pull request; once it is
+[deadhop/site](https://github.com/deadhop/site) keeps `brand/` (fonts, icons, mark, social card),
+plus the served copies in `public/` and `docs/public/`. The site's check fails if a served copy
+differs from its own `brand/`.
+
+The mark is also inlined as SVG in deadhop/js `dashboard/src/components/App.svelte` and
+deadhop/site `src/pages/index.astro`. Nothing checks those, so update them by hand.
+
+So a change goes in this order. Change the original here and open a pull request. Once it is
 merged, copy the changed files into each repository above, one pull request per repository.
 Never edit only a copy, because the next sync from this repository would undo it.
 
@@ -147,18 +149,19 @@ for byte, so after a run `git status` should show only the files you meant to ch
 1. `tools/make_fonts.sh` rebuilds `fonts/` from google/fonts (needs `fonttools`, `brotli`).
 2. `python3 tools/make_logos.py <SchibstedGrotesk[wght].ttf> .` rebuilds `logo/` and the SVG icons
    (needs `fonttools`, `uharfbuzz`). The mark's geometry and the palette are defined once, at the
-   top of this script; change the mark there, never by hand-editing an SVG.
+   top of this script. Change the mark there, never by hand-editing an SVG.
 3. `tools/render_rasters.sh` renders the PNG icons, `favicon.ico` and `og.png` (from
-   `tools/og.html`) with headless Chrome (needs Pillow; set `CHROME` to point at another Chrome
-   binary).
+   `tools/og.html`) with headless Chrome (needs Pillow). Set `CHROME` to point at another Chrome
+   binary.
 
 Run step 3 after step 2 whenever the mark changes, since the rasters come from the SVGs.
 
 ## Verify
 
-- Every colour in the result is a token from `tokens.css` (or a role mapped onto one).
-- Teal is the only accent; yellow appears only on small labels.
-- Copyable strings are in Martian Mono; no font loads from a CDN.
-- The logo file matches the ground (light or dark), with clear space and above minimum size.
-- For a change to this repository: the regeneration tools leave no unexpected diff, and the
-  copies in the repositories listed above are updated.
+Check that every colour in the result is a token from `tokens.css` (or a role mapped onto one).
+Teal must be the only accent, and yellow must appear only on small labels. Copyable strings are
+in Martian Mono, and no font loads from a CDN. The logo file matches the ground (light or dark),
+with clear space and above minimum size.
+
+For a change to this repository, the regeneration tools must leave no unexpected diff, and the
+copies in the repositories listed above must be updated.
